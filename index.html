@@ -1,1 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Presente de Pipi</title>
+<meta name="theme-color" content="#16352c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
 
+<!-- 1. Pergunta -->
+<section id="gate" class="view center">
+  <p class="kicker">Natal</p>
+  <h1 class="big">Presente de Pipi já chegou?</h1>
+  <div class="row">
+    <button class="btn gold" id="yes" type="button">Sim</button>
+    <button class="btn ghost" id="no" type="button">Ainda não</button>
+  </div>
+</section>
+
+<!-- 2. Ainda não -->
+<section id="wait" class="view center" hidden>
+  <p class="soft">Ainda não, meu amor. Espera ele chegar. Quando o presente estiver com você, volta aqui e aperta sim.</p>
+  <button class="link" id="back" type="button">Voltar à pergunta</button>
+</section>
+
+<!-- 3. Envelope -->
+<section id="env1" class="view center" hidden></section>
+
+<!-- 4. Recap -->
+<section id="story" class="view" hidden aria-label="Recap da viagem">
+  <div class="bars" id="bars"></div>
+  <button class="x" id="storyClose" type="button" aria-label="Sair do recap">×</button>
+  <div class="slide" id="slide"></div>
+</section>
+
+<!-- 5. Envelope da carta e carta -->
+<section id="env2" class="view center" hidden></section>
+<section id="letter" class="view page" hidden>
+  <article class="paper">
+    <div id="letterText1"></div>
+    <button class="btn gold block" id="toHome" type="button">A nossa casinha</button>
+  </article>
+</section>
+
+<!-- 6. Casinha -->
+<section id="home" class="view" hidden>
+  <header class="top">
+    <p class="kicker">Nossa casinha</p>
+    <h2 class="title">Pipi</h2>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Seções">
+    <button role="tab" type="button" data-tab="carta" aria-selected="true">Cartinha</button>
+    <button role="tab" type="button" data-tab="galeria" aria-selected="false">Galeria</button>
+    <button role="tab" type="button" data-tab="viagens" aria-selected="false">Viagens</button>
+  </nav>
+
+  <main class="main">
+    <div class="panel" id="p-carta" role="tabpanel">
+      <article class="paper narrow"><div id="letterText2"></div></article>
+    </div>
+
+    <div class="panel" id="p-galeria" role="tabpanel" hidden>
+      <div class="row between">
+        <h3 class="h3">Galeria</h3>
+        <button class="btn gold" id="addPhoto" type="button">Acrescentar foto</button>
+      </div>
+      <input type="file" id="file" accept="image/*" hidden>
+      <p class="note" id="galMsg" role="status"></p>
+      <div class="grid" id="grid"></div>
+    </div>
+
+    <div class="panel" id="p-viagens" role="tabpanel" hidden>
+      <h3 class="h3">Viagens</h3>
+      <div class="globewrap"><div id="globe"></div><p class="note globemsg" id="mapMsg" role="status">Carregando o globo…</p></div>
+      <label class="lbl" for="country">Digite o país e aperte Enter</label>
+      <input id="country" class="input" type="text" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="França, Italy, EUA…">
+      <p class="note" id="cMsg" role="status"></p>
+      <p class="count" id="count"></p>
+      <ul class="list" id="list"></ul>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <button class="link" id="replay" type="button">Rever a viagem</button>
+    <button class="link" id="forget" type="button">Fechar e esquecer neste aparelho</button>
+  </footer>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/globe.gl@2"></script>
+<script src="app.js"></script>
+</body>
+</html>
